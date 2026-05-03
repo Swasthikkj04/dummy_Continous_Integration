@@ -1,14 +1,17 @@
-name: First CI Pipeline
+name: Docker CI
 
 on:
   push:
     branches:
-      - master   # IMPORTANT (your branch is master)
+      - master
 
 jobs:
-  demo:
+  docker-build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print message
-        run: echo "CI is working 🚀"
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Build Docker image
+        run: docker build -t my-app .
